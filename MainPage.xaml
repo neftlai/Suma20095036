@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Suma20095036.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+     Padding="30,0"
+     Spacing="25">
+         
+
+            <Entry x:Name="Entryprimernumero"
+         Placeholder="Ingresa el primer número"
+         Keyboard="Numeric" />
+            <Entry x:Name="Entrysegundonumero"
+         Placeholder="Ingresa el segundo número"
+         Keyboard="Numeric" />
+            <Label x:Name="Labelresultado"
+         FontSize="24"
+         HorizontalOptions="Center" />
+
+            <Button
+         x:Name="sumarBtn"
+         Text="Click me"
+         Clicked="sumarBtn_Clicked"
+         HorizontalOptions="Center" />
+
+            <ListView x:Name="ListView" FlexLayout.Grow="1" HasUnevenRows="True" ItemTapped="ListView_ItemTapped">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <VerticalStackLayout Padding="5">
+                                <Label Text="{Binding Numero1}" FontSize="17" FontAttributes="Bold" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Label Grid.Column="0" Text="{Binding Numero2}" />
+                                    <Label Grid.Column="2" Text="{Binding Suma}" FontAttributes="Bold" />
+                                </Grid>
+                            </VerticalStackLayout>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
